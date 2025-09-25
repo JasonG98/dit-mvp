@@ -1,0 +1,42 @@
+# 训练配置
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 1.0e-4
+  weight_decay: 0.0
+  gradient_clip: 1.0
+  use_ema: true
+  ema_decay: 0.9999
+  
+# 模型配置
+model:
+  type: "DiT"  # "DiT" 或 "UNet"
+  # DiT 配置
+  patch_size: 4
+  in_channels: 3
+  hidden_size: 768
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+  # UNet 配置
+  unet_channels: 128
+  unet_depth: 3
+  
+# 扩散过程配置
+diffusion:
+  timesteps: 10
+  beta_schedule: "cosine"
+  objective: "pred_noise"  # "pred_noise" 或 "pred_x0"
+  
+# 数据配置
+data:
+  dataset: "MNIST"
+  data_path: "data"
+  image_size: 32
+  
+# 输出配置
+output:
+  save_dir: "./output"
+  save_interval: 1
+  sample_interval: 1
+  log_interval: 1

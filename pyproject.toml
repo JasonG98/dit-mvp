@@ -1,0 +1,93 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+backend-path = ["."]
+
+[tool.hatch.build.targets.wheel]
+packages = ["dit_mvp"]
+
+
+[project]
+name = "dit-mvp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "einops>=0.8.1",
+    "matplotlib>=3.10.6",
+    "numpy>=2.3.3",
+    "pyyaml>=6.0.2",
+    "tensorboard>=2.20.0",
+    "torch>=2.8.0",
+    "torchvision>=0.23.0",
+    "tqdm>=4.67.1",
+]
+
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+
+[tool.ruff]
+line-length = 120
+lint.select = [
+    "B",   # flake8-bugbear
+    "D",   # pydocstyle
+    "E",   # pycodestyle 错误
+    "F",   # pyflakes
+    "I",   # isort
+    "SIM", # flake8-simplify
+    "W",   # pycodestyle 警告
+    "UP",  # pyupgrade
+    "FA",  # flake8-future-annotationscl
+    "ISC", # flake8-implicit-str-concat
+    "ICN", # flake8-import-conventions
+    "NPY", # numpy
+]
+lint.ignore = [
+    "B008",   # 在函数调用中使用函数调用作为默认参数
+    "D100",   # 缺少模块级 docstring
+    "D101",   # 缺少类级 docstring
+    "D102",   # 缺少函数级 docstring
+    "D105",   # 缺少魔术方法 docstring
+    "D107",   # 缺少 __init__ 的 docstring
+    "D203",   # 需要在类 docstring 之前至少有一个空行
+    "D213",   # 多行docstring的摘要应该从第二行开始
+    "D401",   # 第一行的docstring应该是命令式的
+    "D406",   # 节名应该以换行符结束
+    "D407",   # 节名后未出现虚线
+    "E501",   # 超长的行
+    "F403",   # 使用 'from module import *' 导入，无法检测未定义的名称
+    "F405",   # 名称可能未定义，或者是从星号导入的
+    "F541",   # f-string中没有占位符
+    "ISC001", # flake8-implicit-str-concat
+]
+lint.pydocstyle.convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["D104", "F401"]
+"*.pyi" = ["D301", "D415", "D417", "D418", "E742"]
+"tests/*.py" = ["D", "PTH"]
+"scripts/*.py" = ["D", "PTH"]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+testpaths = ["tests"]
+
+[tool.docformatter]
+wrap-summaries = 120
+wrap-descriptions = 120
+in-place = true
+pre-summary-newline = true
+close-quotes-on-newline = true

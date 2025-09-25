@@ -1,0 +1,42 @@
+# 训练配置 - 轻量化版本
+training:
+  batch_size: 1024  # 大幅减小批次大小
+  epochs: 100      # 减少训练轮数
+  learning_rate: 2.0e-4  # 稍微提高学习率
+  weight_decay: 1.0e-4   # 添加权重衰减防止过拟合
+  gradient_clip: 1.0
+  use_ema: true  # 禁用EMA以减少内存使用
+  ema_decay: 0.9999
+  
+# 模型配置 - 大幅简化
+model:
+  type: "DiT"   # 使用更轻量的UNet而不是DiT
+  # DiT 配置（如果使用DiT时的轻量配置）
+  patch_size: 4
+  in_channels: 3
+  hidden_size: 256  # 大幅减小隐藏层大小
+  depth: 6          
+  num_heads: 8      
+  mlp_ratio: 2.0    
+  # UNet 配置（推荐使用这个）
+  unet_channels: 64   # 减小通道数
+  unet_depth: 2       # 减少UNet深度
+  
+# 扩散过程配置
+diffusion:
+  timesteps: 1000     # 减少时间步数，平衡质量与速度
+  beta_schedule: "linear"  # 使用简单的linear调度
+  objective: "pred_noise"  # 保持预测噪声
+  
+# 数据配置
+data:
+  dataset: "MNIST"
+  data_path: "data"
+  image_size: 32     
+  
+# 输出配置
+output:
+  save_dir: "./output"
+  save_interval: 10   # 减少保存频率
+  sample_interval: 10 # 减少采样频率
+  log_interval: 10   # 增加日志间隔减少IO
